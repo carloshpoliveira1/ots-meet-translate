@@ -8,6 +8,14 @@ The app is designed for local experimentation: you speak one language, OpenAI Re
 
 This is an experimental local prototype. It is not a production meeting platform, not a packaged desktop release, and not a Chrome Web Store release. The audio-routing work is intentionally conservative because routing mistakes can leak audio to the wrong side of a call.
 
+## Como testar a saída de áudio no Google Meet
+
+O OTS Meet Translate é um protótipo local da Oliveira Tech Solutions (OTS) para macOS. Ele separa a voz traduzida enviada à reunião do áudio que o usuário ouve nos fones.
+
+Se o dispositivo de saída selecionado ficar indisponível, o aplicativo deve impedir o início da reprodução. O [teste de roteamento de áudio](src/renderer/lib/__tests__/audio-routing.test.ts) simula essa falha e verifica se o áudio permanece desconectado e a reprodução não começa. Para executar os testes, instale as dependências e rode `pnpm test` na raiz do projeto.
+
+O teste simulado dispensa uma reunião e uma chave real. Antes de usar o protótipo em uma chamada, confira os dois sentidos do áudio com participantes que concordaram em testar. Uma sessão real usa a API da OpenAI e pode gerar custos. Veja [como a OTS avalia um piloto de IA](https://oliveiratechsolutions.com/servicos/como-avaliar-uma-empresa-de-inteligencia-artificial#ots-meet-translate).
+
 ## Core Goal
 
 Target behavior:
